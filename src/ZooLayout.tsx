@@ -3,9 +3,9 @@ import { Link, Outlet } from 'react-router';
 import './zoo.css';
 
 function Brand() {
-  return <Link to="/" className="brand" aria-label="비주류 (Be Zoo 流) 홈" translate="no">
+  return <Link to="/" className="brand" aria-label="비주류 Be Zoo 流 홈" translate="no">
     <img className="brand-mark" src="/zoo.svg" width={44} height={44} alt="" />
-    <span className="brand-wordmark"><strong>비주류</strong>{' '}<span className="brand-sub">(<span lang="en">Be Zoo</span> 流)</span></span>
+    <span className="brand-wordmark"><strong>비주류</strong>{' '}<span className="brand-sub"><span lang="en">Be Zoo</span> 流</span></span>
   </Link>;
 }
 
