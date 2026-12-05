@@ -21,6 +21,10 @@ export default function Facility() {
     <section className="results-banner" aria-labelledby="facility-title"><div><p className="banner-kicker">{facility.region} · {facility.type}</p><h1 id="facility-title">{facility.name}</h1><p className="detail-location"><MapPin size={17} aria-hidden="true" /> {facility.country}, {facility.city}</p><p>{facility.intro}</p></div><NotebookPen className="banner-decoration" size={175} strokeWidth={.5} aria-hidden="true" /></section>
     <div className="detail-grid">
       <div className="detail-main">
+        {facility.highlight && <section className="detail-section facility-highlight" aria-labelledby="highlight-heading">
+          <h2 id="highlight-heading">{facility.highlight.title}</h2>
+          <p>{facility.highlight.summary}</p>
+        </section>}
         {match && params.size > 0 && <section className="selected-reason"><h2>이 시설을 추천하는 이유</h2><span className="match-label">{match.badge}</span><p>{match.reason}</p></section>}
         <section className="detail-section"><h2>확인한 동물과 전시</h2><ul className="exhibit-list">{exhibits.map(exhibit => <li key={exhibit.animal}>
           <p className="exhibit-label">{animalById(exhibit.animal)?.name} <span>{exhibit.focus ? '시설 내 중점 전시' : '해당 동물 관람'}</span></p><h3>{exhibit.name}</h3><p>{exhibit.note}</p><OfficialLink source={exhibit.source} />
